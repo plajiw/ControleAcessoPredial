@@ -25,11 +25,13 @@ public class Main {
     public static void main(String[] args) {
         carregarDadosIniciais();
         int opcao = -1;
+        limparTela();
         while (opcao != 0) {
-            limparTela();
             mostrarMenu();
             try {
-                opcao = Integer.parseInt(lerTexto("Escolha uma opção: "));
+                String entrada = lerTexto("Escolha uma opção: ");
+                limparTela();
+                opcao = Integer.parseInt(entrada);
                 executarOpcao(opcao);
             } catch (NumberFormatException e) {
                 System.out.println("Erro: digite apenas números.");
@@ -37,9 +39,6 @@ public class Main {
                 System.out.println("Erro: horário inválido. Use o formato HH:mm, por exemplo 14:30.");
             } catch (IllegalArgumentException e) {
                 System.out.println("Erro: " + e.getMessage());
-            }
-            if (opcao != 0) {
-                lerTexto("\nPressione Enter para continuar...");
             }
         }
         System.out.println("Sistema encerrado.");

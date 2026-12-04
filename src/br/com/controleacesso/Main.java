@@ -26,6 +26,7 @@ public class Main {
         carregarDadosIniciais();
         int opcao = -1;
         while (opcao != 0) {
+            limparTela();
             mostrarMenu();
             try {
                 opcao = Integer.parseInt(lerTexto("Escolha uma opção: "));
@@ -37,8 +38,16 @@ public class Main {
             } catch (IllegalArgumentException e) {
                 System.out.println("Erro: " + e.getMessage());
             }
+            if (opcao != 0) {
+                lerTexto("\nPressione Enter para continuar...");
+            }
         }
         System.out.println("Sistema encerrado.");
+    }
+
+    private static void limparTela() {
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
     }
 
     private static void mostrarMenu() {
